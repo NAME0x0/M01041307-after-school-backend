@@ -5,9 +5,9 @@
 
 CST3144 Coursework 1 (Middlesex University Dubai, 2026/27). The REST API behind the after-school lessons shop: Node.js + Express, the native MongoDB driver, data in MongoDB Atlas, hosted on **render.com**. The front-end is a separate repository.
 
-## Current implementation stage (2026-11-23)
+## Current implementation stage (2026-12-11)
 
-The HTTP layer and MongoDB operations are implemented. The server connects to Atlas, pings the database and creates a unique partial checkout-ID index before listening. Render deployment is pending. Local startup, database health and live lesson/teacher reads have been verified; live writes and the full frontend checkout still need verification.
+The HTTP layer and MongoDB operations are implemented. The server connects to Atlas, pings the database and creates a unique partial checkout-ID index before listening. The API is deployed on render and has been live since 2026-11-28. On 2026-12-11, the live `/health` returned 200 and `/lessons` returned all 30 lessons. Live lesson, teacher and image reads from the GitHub Pages front-end have been verified; live writes and the full front-end checkout still need verification.
 
 - Implemented: request logging, CORS/preflight, JSON parsing, static images, errors and request validation.
 - Implemented: lesson reads/updates, order creation, database search, teacher queries and enrolment counting.
@@ -37,7 +37,7 @@ The following are project-specific additions, not techniques demonstrated in tho
 
 The static-file middleware uses `express.static` instead of the Week 7 manual `fs.stat`/`sendFile` example. It preserves the logger → file sender → missing-file response sequence and confines files to the images directory. No additional runtime packages were introduced: dependencies remain `express` and `mongodb`.
 
-The lecture PDFs alone do not establish the exact coursework marking requirements. Existing references to handbook marks elsewhere in this repository have not been verified against the handbook during this review.
+The lecture PDFs do not set the coursework marks; the Dubai handbook 2026-27 does. The marks in this README (the API table and the logger) were checked against the handbook on 2026-12-11 and match it.
 
 ## Links
 
@@ -46,8 +46,8 @@ The lecture PDFs alone do not establish the exact coursework marking requirement
 | This repository | https://github.com/NAME0x0/M01041307-after-school-backend |
 | Front-end repository | https://github.com/NAME0x0/M01041307-after-school-frontend |
 | Live front-end | https://name0x0.github.io/M01041307-after-school-frontend/ |
-| Planned API (not deployed) | https://m01041307-after-school.onrender.com (the address **must** contain the student number) |
-| Planned lessons URL | https://m01041307-after-school.onrender.com/lessons |
+| Live API | https://m01041307-after-school.onrender.com (the address **must** contain the student number) |
+| Live lessons URL | https://m01041307-after-school.onrender.com/lessons |
 
 ## Rules from the Dubai handbook (breaking one can mean a zero)
 
@@ -87,6 +87,7 @@ images/                lesson images (one per topic, .webp)
 seed/                  starting data to import into Atlas with Compass
 render.yaml            render Blueprint
 tests/server.test.cjs   HTTP-layer checks; no Atlas or mock API required
+tests/db.test.cjs       db.js connection checks with a stubbed driver; no Atlas required
 ```
 
 ## API
@@ -167,6 +168,8 @@ All five steps were done on 2026-11-11.
 
 ## Deploy on render (in your render account)
 
+These steps were done on 2026-11-28.
+
 1. render dashboard → **New** → **Blueprint** → connect this repository.
 2. render reads `render.yaml` and asks for `MONGODB_URI`: paste the Atlas connection string there (never into the repository).
 3. Confirm the service address contains **M01041307**. If render had to change the name, update the READMEs and the front-end's `API_URL`.
@@ -184,7 +187,7 @@ All five steps were done on 2026-11-11.
 | render.com | n/a | Hosting service | https://render.com |
 | Lesson images | n/a | AI-generated for this project; tool and prompts recorded in the coursework GenAI log | n/a |
 
-**GenAI acknowledgement:** - n/a
+**GenAI acknowledgement:** parts of this project's setup were produced with AI assistance and are declared in the coursework's GenAI log, as the module's AMBER rule requires. All application logic is written by the author.
 
 ## Licence
 
